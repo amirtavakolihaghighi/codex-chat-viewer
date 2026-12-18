@@ -1,0 +1,31 @@
+{
+  "name": "codex-chat-viewer",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Local conversation library and independent backup vault for Codex",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node server/main.js",
+    "demo": "node server/main.js --demo",
+    "privacy": "node scripts/privacy.js",
+    "check:package": "node scripts/check-package.js",
+    "test": "node --test test/*.test.js",
+    "backup": "node server/main.js --backup",
+    "background": "node server/main.js --background",
+    "check:ui": "node scripts/browser.js",
+    "check:native": "node scripts/native-check.js",
+    "package:extension": "node scripts/package-extension.js",
+    "package": "node scripts/package.js"
+  },
+  "dependencies": {
+    "adm-zip": "0.6.1",
+    "highlight.js": "11.12.0",
+    "marked": "15.0.12"
+  },
+  "devDependencies": {
+    "playwright-core": "1.64.0"
+  }
+}

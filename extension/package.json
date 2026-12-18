@@ -1,0 +1,25 @@
+{
+  "name": "codex-chat-viewer",
+  "displayName": "Codex Chat Viewer",
+  "description": "Open local Codex conversations for the current workspace and review possible folder moves.",
+  "version": "1.0.0",
+  "publisher": "amirtavakolihaghighi",
+  "license": "MIT",
+  "engines": { "vscode": "^1.95.0" },
+  "extensionKind": ["ui"],
+  "categories": ["Other"],
+  "main": "./extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "capabilities": {"untrustedWorkspaces":{"supported":false},"virtualWorkspaces":{"supported":false}},
+  "contributes": {
+    "commands": [
+      {"command":"codexViewer.open","title":"Open Conversation Library","category":"Codex Chat Viewer"},
+      {"command":"codexViewer.check","title":"Check This Workspace","category":"Codex Chat Viewer"},
+      {"command":"codexViewer.reassign","title":"Reassign Chats to This Workspace","category":"Codex Chat Viewer"}
+    ],
+    "configuration":{"title":"Codex Chat Viewer","properties":{
+      "codexViewer.checkOnStartup":{"type":"boolean","default":true,"description":"Check the local viewer for workspace matches at startup."},
+      "codexViewer.port":{"type":"number","default":4318,"minimum":1,"maximum":65535,"scope":"machine","description":"Port of your running local Codex Chat Viewer."}
+    }}
+  }
+}

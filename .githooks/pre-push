@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+set --
+while read -r local_ref local_sha remote_ref remote_sha; do
+  case "$local_sha" in
+    *[!0]*) set -- "$@" "$local_sha" ;;
+  esac
+done
+if [ "$#" -gt 0 ]; then
+  node scripts/privacy.js "$@"
+fi
