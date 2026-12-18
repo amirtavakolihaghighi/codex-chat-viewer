@@ -12,6 +12,8 @@ The index caches parsed data by source metadata, size, path and modification tim
 
 ## Writes and recovery
 
+Memory versions use a strictly increasing timestamp per file. When two changed scans share a millisecond or the clock moves back, the next version uses the previous timestamp plus one millisecond. Unchanged content does not create another version.
+
 Viewer settings and versioned memory notes live in the viewer database, not in Codex. Reassignments and their undo history commit together. Vault snapshots reference SHA-256-addressed 1 MiB blocks written through temporary files. Save publishes the manifest last. Interrupted writes can leave unused blocks; verification checks referenced blocks and manifest names. Hashes check integrity, not origin. Only open trusted backups. A failed transfer can leave already published snapshots, but never replaces a live thread.
 
 Archive snapshots are independent of Codex archive state. The native integration is intentionally narrow: stdio initialization, thread/unarchive and confirmation via a new scan. It has no endpoint for arbitrary protocol methods, executing prompts, deleting threads or editing native database rows. A failed native request may have already changed state; rescan before retrying.

@@ -112,11 +112,13 @@ class Library {
         const rel = path.relative(this.home, file),
           body = fs.readFileSync(file, 'utf8'),
           digest = hash(body);
-        if (
-          this.db.prepare('select digest from notes where file=? order by stamp desc limit 1').get(rel)
-            ?.digest !== digest
-        )
-          this.db.prepare('insert into notes values(?,?,?,?)').run(rel, Date.now(), digest, body);
+        const latest = this.db
+          .prepare('select stamp,digest from notes where file=? order by stamp desc limit 1')
+          .get(rel);
+        if (latest?.digest === digest) continue;
+        // The timestamp is also a per-file key. Two scans can share a clock tick.
+        const stamp = Math.max(Date.now(), (latest?.stamp ?? -1) + 1);
+        this.db.prepare('insert into notes values(?,?,?,?)').run(rel, stamp, digest, body);
       } catch (e) {
         this.warnings.push(e.message);
       }

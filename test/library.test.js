@@ -301,8 +301,10 @@ test('vault cannot be the Codex home or a child', (t) => {
   const { lib, home } = setup(t);
   assert.throws(() => lib.handle('vault', { dir: path.join(home, 'vault') }));
 });
-test('notes are versioned, auth and unrelated files not collected', (t) => {
+test('same-millisecond edits retain both memory versions without collecting unrelated files', (t) => {
   const { lib, home } = setup(t);
+  const now = Date.now();
+  t.mock.method(Date, 'now', () => now);
   fs.writeFileSync(path.join(home, 'auth.json'), 'private');
   const file = path.join(home, 'AGENTS.md');
   fs.writeFileSync(file, 'original');
@@ -310,6 +312,8 @@ test('notes are versioned, auth and unrelated files not collected', (t) => {
   fs.writeFileSync(file, 'revised');
   const s = lib.backup();
   assert.equal(s.notes.length, 2);
+  assert.equal(lib.handle('memory', s.notes[0]).text, 'revised');
+  assert.equal(lib.scan().notes.length, 2);
   assert.equal(lib.handle('memory', s.notes[1]).text, 'original');
   assert.equal(lib.versions[0].segments.length, 1);
 });
